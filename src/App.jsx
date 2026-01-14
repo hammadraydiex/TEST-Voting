@@ -3,6 +3,7 @@ import Home from "./components/Home";
 import Create from "./components/Create";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "./firebase";
+import { Analytics } from "@vercel/analytics/react";
 
 function App() {
   const [page, setPage] = useState("home");
@@ -33,20 +34,28 @@ function App() {
     );
   }
 
-  return page === "home" ? (
-    <Home
-      questions={questions}
-      setQuestions={setQuestions}
-      currentIndex={currentIndex}
-      setCurrentIndex={setCurrentIndex}
-      goCreate={() => setPage("create")}
-    />
-  ) : (
-    <Create
-      goHome={() => setPage("home")}
-      setQuestions={setQuestions}
-    />
+  return (
+    <>
+      {page === "home" ? (
+        <Home
+          questions={questions}
+          setQuestions={setQuestions}
+          currentIndex={currentIndex}
+          setCurrentIndex={setCurrentIndex}
+          goCreate={() => setPage("create")}
+        />
+      ) : (
+        <Create
+          goHome={() => setPage("home")}
+          setQuestions={setQuestions}
+        />
+      )}
+
+      {/* Vercel Analytics */}
+      <Analytics />
+    </>
   );
 }
 
 export default App;
+
