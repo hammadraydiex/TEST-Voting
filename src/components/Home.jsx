@@ -18,7 +18,9 @@ function Home({ questions, setQuestions, currentIndex, setCurrentIndex, goCreate
   }
 
   const q = questions[currentIndex];
-  const totalVotes = q.options.reduce((a, b) => a + b.votes, 0);
+  const options = Array.isArray(q.options) ? q.options : [];
+  const totalVotes = options.reduce((a, b) => a + (b.votes || 0), 0);
+
 
   async function vote(index) {
     if (q.voted) return;
@@ -58,7 +60,7 @@ function Home({ questions, setQuestions, currentIndex, setCurrentIndex, goCreate
       <h2 className="text-3xl font-bold text-center text-gray-800">{q.question}</h2>
 
       <div className="flex flex-col gap-4 w-full max-w-md">
-        {q.options.map((o, i) => (
+        {options.map((o, i) => (
           <OptionButton
             key={i}
             option={o}
